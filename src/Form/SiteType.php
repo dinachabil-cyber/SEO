@@ -21,13 +21,13 @@ class SiteType extends AbstractType
     {
         $builder
             ->add('domain', TextType::class, [
-                'label' => 'Domain',
+                'label' => 'Domaine',
                 'required' => true,
                 'constraints' => [
-                    new NotBlank(message: 'Please enter a domain'),
+                    new NotBlank(message: 'Veuillez entrer un domaine'),
                     new Regex(
                         pattern: '/^(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/',
-                        message: 'Please enter a valid domain (e.g., example.com)'
+                        message: 'Veuillez entrer un domaine valide (ex: exemple.com)'
                     ),
                 ],
                 'attr' => [
@@ -37,7 +37,7 @@ class SiteType extends AbstractType
                 'help' => 'Include http:// or https:// if needed',
             ])
             ->add('defaultLocale', ChoiceType::class, [
-                'label' => 'Default Locale',
+                'label' => 'Langue par défaut',
                 'choices' => [
                     'French' => 'fr',
                     'English' => 'en',
@@ -45,14 +45,14 @@ class SiteType extends AbstractType
                     'German' => 'de',
                 ],
                 'constraints' => [
-                    new NotBlank(message: 'Please select a default locale'),
+                    new NotBlank(message: 'Veuillez sélectionner une langue par défaut'),
                 ],
                 'attr' => [
                     'class' => 'form-select',
                 ],
             ])
             ->add('hosting', TextType::class, [
-                'label' => 'Hosting',
+                'label' => 'Hébergement',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -60,7 +60,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('databaseName', TextType::class, [
-                'label' => 'Database Name',
+                'label' => 'Nom de la base de données',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -68,7 +68,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('databasePassword', TextType::class, [
-                'label' => 'Database Password',
+                'label' => 'Mot de passe de la base de données',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -77,7 +77,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('technology', TextType::class, [
-                'label' => 'Technology',
+                'label' => 'Technologie',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -85,7 +85,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('publishedAt', DateTimeType::class, [
-                'label' => 'Published At',
+                'label' => 'Publié le',
                 'required' => false,
                 'widget' => 'single_text',
                 'attr' => [
@@ -93,14 +93,14 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('isActive', CheckboxType::class, [
-                'label' => 'Active',
+                'label' => 'Actif',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-check-input',
                 ],
             ])
             ->add('status', ChoiceType::class, [
-                'label' => 'Status',
+                'label' => 'Statut',
                 'required' => true,
                 'choices' => [
                     'Draft' => 'Draft',
@@ -114,7 +114,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('companyName', TextType::class, [
-                'label' => 'Company Name',
+                'label' => 'Nom de l.entreprise',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -122,7 +122,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('address', TextType::class, [
-                'label' => 'Address',
+                'label' => 'Adresse',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -130,7 +130,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('phone', TextType::class, [
-                'label' => 'Phone',
+                'label' => 'Téléphone',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -138,7 +138,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('email', TextType::class, [
-                'label' => 'Email',
+                'label' => 'E-mail',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -146,7 +146,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('legalRepresentative', TextType::class, [
-                'label' => 'Legal Representative',
+                'label' => 'Représentant légal',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -154,7 +154,7 @@ class SiteType extends AbstractType
                 ],
             ])
             ->add('registrationNumber', TextType::class, [
-                'label' => 'Registration Number',
+                'label' => 'Numéro d.enregistrement',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',

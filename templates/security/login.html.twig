@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Connexion{% endblock %}
 
 {% block body %}
 <div class="auth-container">
@@ -14,8 +14,8 @@
     <!-- Authentication Card -->
     <div class="auth-card fade-in-up">
         <div class="auth-header">
-            <h1 class="auth-title">Welcome Back</h1>
-            <p class="auth-subtitle">Sign in to continue</p>
+            <h1 class="auth-title">Bienvenue</h1>
+            <p class="auth-subtitle">Se connecter pour continuer</p>
         </div>
 
         {% if error %}
@@ -30,17 +30,17 @@
                     <i class="bi bi-person input-icon"></i>
                     <input type="text" id="inputUsername" name="_username"
                            value="{{ last_username }}" class="form-control"
-                           required autocomplete="username" autofocus placeholder="Username">
+                           required autocomplete="username" autofocus placeholder="Nom d.utilisateur">
                 </div>
-                <div class="invalid-feedback">Please enter your username</div>
+                <div class="invalid-feedback">Veuillez entrer votre nom d.utilisateur</div>
             </div>
 
             <div class="form-group">
                 <div class="input-wrapper password-input-group">
                     <i class="bi bi-lock input-icon"></i>
                     <input type="password" id="inputPassword" name="_password"
-                           class="form-control" required autocomplete="current-password" placeholder="Password">
-                    <button type="button" id="togglePassword" class="password-toggle">
+                           class="form-control" required autocomplete="current-password" placeholder="Mot de passe">
+                    <button type="button" id="toggleMot de passe" class="password-toggle">
                         <i class="bi bi-eye"></i>
                     </button>
                 </div>
@@ -256,7 +256,7 @@
         color: #9ca3af;
     }
 
-    /* Password Toggle */
+    /* Mot de passe Toggle */
     .password-input-group {
         position: relative;
     }
@@ -480,18 +480,18 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const togglePasswordBtn = document.getElementById('togglePassword');
+    const toggleMot de passeBtn = document.getElementById('toggleMot de passe');
     const passwordInput = document.getElementById('inputPassword');
     const rememberMeCheckbox = document.getElementById('rememberMe');
 
     // Toggle password visibility
-    if (togglePasswordBtn && passwordInput) {
-        togglePasswordBtn.addEventListener('click', function() {
-            const isPasswordVisible = passwordInput.type === 'text';
-            passwordInput.type = isPasswordVisible ? 'password' : 'text';
+    if (toggleMot de passeBtn && passwordInput) {
+        toggleMot de passeBtn.addEventListener('click', function() {
+            const isMot de passeVisible = passwordInput.type === 'text';
+            passwordInput.type = isMot de passeVisible ? 'password' : 'text';
             
             const icon = this.querySelector('i');
-            if (isPasswordVisible) {
+            if (isMot de passeVisible) {
                 icon.classList.remove('bi-eye-slash');
                 icon.classList.add('bi-eye');
             } else {

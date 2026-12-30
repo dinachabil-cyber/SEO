@@ -34,11 +34,21 @@ class SiteController extends AbstractController
             $filters['owner'] = $user;
         }
         
-        $sites = $siteRepository->findFiltered($filters);
+        $page = $request->query->getInt('page', 1);
+        $limit = 6;
+        
+        $sites = $siteRepository->findFiltered($filters, $page, $limit);
+        
+        $totalItems = count($sites);
+        $totalPages = (int) ceil($totalItems / $limit);
 
         return $this->render('admin/site/index.html.twig', [
             'sites' => $sites,
             'filtersForm' => $filtersForm,
+            'currentPage' => $page,
+            'totalPages' => $totalPages,
+            'totalItems' => $totalItems,
+            'limit' => $limit,
         ]);
     }
 
@@ -48,39 +58,31 @@ class SiteController extends AbstractController
         $site = new Site();
         $site->setOwner($this->getUser());
         $site->setStatus('Draft');
-        
+
         $form = $this->createForm(SiteType::class, $site);
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
-            // Debug information
-            error_log('Form submitted');
-            error_log('Form isValid(): ' . ($form->isValid() ? 'true' : 'false'));
-            
             if (!$form->isValid()) {
-                // Form is invalid - render the form again with errors
+                $this->addFlash('error', 'Please correct the errors below and try again.');
+
+                return $this->render('admin/site/new.html.twig', [
+                    'site' => $site,
+                    'form' => $form,
+                ]);
             }
 
-            if ($form->isValid()) {
-                try {
-                    error_log('Attempting to persist site');
-                    $entityManager->persist($site);
-                    error_log('Site persisted, flushing to database');
-                    $entityManager->flush();
-                    error_log('Site flushed successfully');
+            try {
+                $entityManager->persist($site);
+                $entityManager->flush();
 
-                    $this->addFlash('success', 'Site created successfully');
+                $this->addFlash('success', 'Site créé avec succès');
 
-                    return $this->redirectToRoute('app_site_index', [], Response::HTTP_SEE_OTHER);
-                } catch (\Doctrine\DBAL\Exception\UniqueConstraintViolationException $e) {
-                    $this->addFlash('error', 'This domain already exists. Please use a different domain.');
-                    error_log('Unique constraint violation: ' . $e->getMessage());
-                    error_log('Stack trace: ' . $e->getTraceAsString());
-                } catch (\Exception $e) {
-                    $this->addFlash('error', 'An error occurred while creating the site. Please try again later. Error: ' . $e->getMessage());
-                    error_log('Error creating site: ' . $e->getMessage());
-                    error_log('Stack trace: ' . $e->getTraceAsString());
-                }
+                return $this->redirectToRoute('app_site_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Doctrine\DBAL\Exception\UniqueConstraintViolationException $e) {
+                $this->addFlash('error', 'Ce domaine existe déjà. Veuillez utiliser un autre domaine.');
+            } catch (\Exception $e) {
+                $this->addFlash('error', 'Une erreur s.est produite lors de la création du site. Veuillez réessayer.');
             }
         }
 
@@ -96,13 +98,13 @@ class SiteController extends AbstractController
         $site = $siteRepository->findWithPagesAndSections($id);
         
         if (!$site) {
-            $this->addFlash('error', 'Site not found');
+            $this->addFlash('error', 'Site non trouvé');
             return $this->redirectToRoute('app_site_index');
         }
 
         // Check if user has access to this site
         if (!$this->isGranted('ROLE_ADMIN') && $site->getOwner() !== $this->getUser()) {
-            $this->addFlash('error', 'Access denied');
+            $this->addFlash('error', 'Accès refusé');
             return $this->redirectToRoute('app_site_index');
         }
 
@@ -125,7 +127,7 @@ class SiteController extends AbstractController
     {
         // Check if user has access to this site
         if (!$this->isGranted('ROLE_ADMIN') && $site->getOwner() !== $this->getUser()) {
-            $this->addFlash('error', 'Access denied');
+            $this->addFlash('error', 'Accès refusé');
             return $this->redirectToRoute('app_site_index');
         }
 
@@ -136,14 +138,14 @@ class SiteController extends AbstractController
             try {
                 $entityManager->flush();
 
-                $this->addFlash('success', 'Site updated successfully');
+                $this->addFlash('success', 'Site mis à jour avec succès');
 
                 return $this->redirectToRoute('app_site_index', [], Response::HTTP_SEE_OTHER);
             } catch (\Doctrine\DBAL\Exception\UniqueConstraintViolationException $e) {
-                $this->addFlash('error', 'This domain already exists. Please use a different domain.');
+                $this->addFlash('error', 'Ce domaine existe déjà. Veuillez utiliser un autre domaine.');
                 error_log('Unique constraint violation: ' . $e->getMessage());
             } catch (\Exception $e) {
-                $this->addFlash('error', 'An error occurred while updating the site. Please try again later.');
+                $this->addFlash('error', 'Une erreur s.est produite lors de la mise à jour du site. Veuillez réessayer.');
                 error_log('Error updating site: ' . $e->getMessage());
             }
         }
@@ -159,7 +161,7 @@ class SiteController extends AbstractController
     {
         // Check if user has access to this site
         if (!$this->isGranted('ROLE_ADMIN') && $site->getOwner() !== $this->getUser()) {
-            $this->addFlash('error', 'Access denied');
+            $this->addFlash('error', 'Accès refusé');
             return $this->redirectToRoute('app_site_index');
         }
 
@@ -167,9 +169,9 @@ class SiteController extends AbstractController
             $entityManager->remove($site);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Site deleted successfully');
+            $this->addFlash('success', 'Site supprimé avec succès');
         } else {
-            $this->addFlash('error', 'Invalid CSRF token');
+            $this->addFlash('error', 'Jeton CSRF invalide');
         }
 
         return $this->redirectToRoute('app_site_index', [], Response::HTTP_SEE_OTHER);

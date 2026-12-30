@@ -17,7 +17,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 #[Route('/')]
 class FrontController extends AbstractController
 {
-    #[Route('/{slug}', name: 'app_front_page', methods: ['GET'])]
+    #[Route('/{slug}', name: 'app_front_page', methods: ['GET'], requirements: ['slug' => '.+'])]
     public function index(string $slug, PageRepository $pageRepository, SiteRepository $siteRepository, Request $request, LoggerInterface $logger): Response
     {
         // DEBUG: Log Turbo-related headers

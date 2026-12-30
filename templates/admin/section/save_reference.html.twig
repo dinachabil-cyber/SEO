@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Save as Reference{% endblock %}
+{% block title %}Enregistrer as Reference{% endblock %}
 
 {% block body %}
 <div class="container-fluid py-4">
@@ -9,9 +9,9 @@
             <div class="card">
                 <div class="card-header">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h3 class="card-title mb-0">Save as Reference</h3>
+                        <h3 class="card-title mb-0">Enregistrer as Reference</h3>
                         <a href="{{ path('app_page_builder', {siteId: siteId, pageId: pageId}) }}" class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-left me-1"></i> Back to Builder
+                            <i class="bi bi-arrow-left me-1"></i> Retour au constructeur
                         </a>
                     </div>
                 </div>
@@ -19,7 +19,7 @@
                 <div class="card-body">
                     <div class="alert alert-info mb-4">
                         <i class="bi bi-info-circle me-2"></i>
-                        Save this section as a reference to reuse it across multiple pages.
+                        Enregistrer this section as a reference to reuse it across multiple pages.
                         <strong>Section type:</strong> {{ section.type|title }}
                     </div>
 
@@ -33,10 +33,10 @@
                     
                     <div class="d-flex justify-content-end gap-2">
                         <a href="{{ path('app_page_builder', {siteId: siteId, pageId: pageId}) }}" class="btn btn-outline-secondary">
-                            Cancel
+                            Annuler
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-bookmark me-1"></i> Save as Reference
+                            <i class="bi bi-bookmark me-1"></i> Enregistrer as Reference
                         </button>
                     </div>
                     

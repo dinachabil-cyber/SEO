@@ -8,6 +8,10 @@ framework:
         cookie_samesite: lax
         gc_maxlifetime: 86400
 
+    # Trust reverse proxy (traefik) for correct origin detection behind DDEV
+    trusted_proxies: '127.0.0.1,REMOTE_ADDR'
+    trusted_hosts:   '%env(TRUSTED_HOSTS)%'
+
     #esi: true
     #fragments: true
 

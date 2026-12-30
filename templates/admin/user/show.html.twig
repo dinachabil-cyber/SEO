@@ -42,7 +42,7 @@
                     {% endfor %}
                 </dd>
 
-                <dt class="col-sm-3">Status</dt>
+                <dt class="col-sm-3">Statut</dt>
                 <dd class="col-sm-9">
                     {% if user.isEnabled %}
                         <span class="badge bg-success">Enabled</span>
@@ -51,7 +51,7 @@
                     {% endif %}
                 </dd>
 
-                <dt class="col-sm-3">Created At</dt>
+                <dt class="col-sm-3">Créé le</dt>
                 <dd class="col-sm-9">{{ user.createdAt ? user.createdAt|date('Y-m-d H:i:s') : 'N/A' }}</dd>
 
                 <dt class="col-sm-3">Updated At</dt>
@@ -67,7 +67,7 @@
         <div class="card-body">
             <div class="btn-group" role="group">
                 <a href="{{ path('admin_user_edit', {'id': user.id}) }}" class="btn btn-primary">
-                    <i class="bi bi-pencil"></i> Edit User
+                    <i class="bi bi-pencil"></i> Modifier l.utilisateur
                 </a>
                 <a href="{{ path('admin_user_change_password', {'id': user.id}) }}" class="btn btn-warning">
                     <i class="bi bi-key"></i> Change Password
@@ -76,7 +76,7 @@
 
             <hr>
 
-            <h6>Account Status</h6>
+            <h6>Account Statut</h6>
             {% if user.isEnabled %}
                 <form method="post" action="{{ path('admin_user_disable', {'id': user.id}) }}" class="d-inline">
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token('disable' ~ user.id) }}">

@@ -21,15 +21,25 @@ class PageController extends AbstractController
     {
         $page = new Page();
         $page->setSite($site);
-        
+
         $form = $this->createForm(PageType::class, $page);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted()) {
+            if (!$form->isValid()) {
+                $this->addFlash('error', 'Please correct the errors below and try again.');
+
+                return $this->render('admin/page/new.html.twig', [
+                    'page' => $page,
+                    'site' => $site,
+                    'form' => $form,
+                ]);
+            }
+
             $entityManager->persist($page);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Page created successfully');
+            $this->addFlash('success', 'Page créée avec succès');
 
             return $this->redirect($request->headers->get('referer') ?? $this->generateUrl('app_page_builder', ['siteId' => $site->getId(), 'pageId' => $page->getId()]));
         }
@@ -47,17 +57,27 @@ class PageController extends AbstractController
         $page = $pageRepository->find($pageId);
         
         if (!$page || $page->getSite()->getId() !== $site->getId()) {
-            $this->addFlash('error', 'Page not found');
+            $this->addFlash('error', 'Page non trouvée');
             return $this->redirectToRoute('app_site_show', ['id' => $site->getId()], Response::HTTP_SEE_OTHER);
         }
 
         $form = $this->createForm(PageType::class, $page);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted()) {
+            if (!$form->isValid()) {
+                $this->addFlash('error', 'Please correct the errors below and try again.');
+
+                return $this->render('admin/page/edit.html.twig', [
+                    'page' => $page,
+                    'site' => $site,
+                    'form' => $form,
+                ]);
+            }
+
             $entityManager->flush();
 
-            $this->addFlash('success', 'Page updated successfully');
+            $this->addFlash('success', 'Page mise à jour avec succès');
 
             return $this->redirect($request->headers->get('referer') ?? $this->generateUrl('app_site_show', ['id' => $site->getId()]));
         }
@@ -75,7 +95,7 @@ class PageController extends AbstractController
         $page = $pageRepository->find($pageId);
         
         if (!$page || $page->getSite()->getId() !== $site->getId()) {
-            $this->addFlash('error', 'Page not found');
+            $this->addFlash('error', 'Page non trouvée');
             return $this->redirectToRoute('app_site_show', ['id' => $site->getId()], Response::HTTP_SEE_OTHER);
         }
 
@@ -83,9 +103,9 @@ class PageController extends AbstractController
             $entityManager->remove($page);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Page deleted successfully');
+            $this->addFlash('success', 'Page supprimée avec succès');
         } else {
-            $this->addFlash('error', 'Invalid CSRF token');
+            $this->addFlash('error', 'Jeton CSRF invalide');
         }
 
         return $this->redirect($request->headers->get('referer') ?? $this->generateUrl('app_site_show', ['id' => $site->getId()]));

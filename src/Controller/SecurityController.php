@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Form\RegistrationType;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -60,6 +61,15 @@ class SecurityController extends AbstractController
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $existingUser = $entityManager->getRepository(User::class)->findOneBy(['name' => $user->getName()]);
+            if ($existingUser) {
+                $form->get('name')->addError(new \Symfony\Component\Form\FormError('Ce nom d.utilisateur est déjà pris.'));
+                return $this->render('security/register.html.twig', [
+                    'registrationForm' => $form->createView(),
+                    'debugInfo' => [],
+                ]);
+            }
+
             $user->setPassword(
                 $passwordHasher->hashPassword(
                     $user,
@@ -69,8 +79,16 @@ class SecurityController extends AbstractController
             $user->setRoles(['ROLE_USER']);
 
             error_log('About to persist user: ' . $user->getName());
-            $entityManager->persist($user);
-            $entityManager->flush();
+            try {
+                $entityManager->persist($user);
+                $entityManager->flush();
+            } catch (UniqueConstraintViolationException $e) {
+                $form->get('name')->addError(new \Symfony\Component\Form\FormError('Ce nom d.utilisateur est déjà pris.'));
+                return $this->render('security/register.html.twig', [
+                    'registrationForm' => $form->createView(),
+                    'debugInfo' => [],
+                ]);
+            }
             error_log('User persisted successfully');
 
             return $this->redirectToRoute('app_login');

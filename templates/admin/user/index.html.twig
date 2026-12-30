@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Users - Admin{% endblock %}
+{% block title %}Utilisateurs - Admin{% endblock %}
 
 {% block body %}
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0"><i class="bi bi-people"></i> Users</h1>
+        <h1 class="mb-0"><i class="bi bi-people"></i> Utilisateurs</h1>
         {% include 'admin/partials/_back_button.html.twig' %}
     </div>
 
@@ -32,8 +32,8 @@
                             <th>ID</th>
                             <th>Username</th>
                             <th>Roles</th>
-                            <th>Status</th>
-                            <th>Created At</th>
+                            <th>Statut</th>
+                            <th>Créé le</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -62,10 +62,10 @@
                                 <td>{{ user.createdAt ? user.createdAt|date('Y-m-d H:i') : 'N/A' }}</td>
                                 <td>
                                     <div class="btn-group" role="group">
-                                        <a href="{{ path('admin_user_show', {'id': user.id}) }}" class="btn btn-sm btn-primary" title="View">
+                                        <a href="{{ path('admin_user_show', {'id': user.id}) }}" class="btn btn-sm btn-primary" title="Voir">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <a href="{{ path('admin_user_edit', {'id': user.id}) }}" class="btn btn-sm btn-secondary" title="Edit">
+                                        <a href="{{ path('admin_user_edit', {'id': user.id}) }}" class="btn btn-sm btn-secondary" title="Modifier">
                                             <i class="bi bi-pencil"></i>
                                         </a>
                                         <a href="{{ path('admin_user_change_password', {'id': user.id}) }}" class="btn btn-sm btn-warning" title="Change Password">

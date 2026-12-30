@@ -21,111 +21,97 @@ class PageType extends AbstractType
             ->add('slug', TextType::class, [
                 'label' => 'Slug',
                 'constraints' => [
-                    new NotBlank(message: 'Please enter a slug'),
+                    new NotBlank(message: 'Veuillez entrer un slug'),
                     new Regex(
-                        pattern: '/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
-                        message: 'Slug must contain only lowercase letters, numbers, and hyphens'
+                        pattern: '/^[a-z0-9][a-z0-9\-\/]*$/',
+                        message: 'Le slug ne doit contenir que des lettres minuscules, des chiffres, des tirets et des slashs'
                     ),
                     new Length(max: 255, maxMessage: 'Slug cannot exceed {{ limit }} characters'),
                 ],
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'example-page',
-                    'pattern' => '[a-z0-9-]+',
+                    'placeholder' => 'page-exemple',
+                    'pattern' => '[a-z0-9\-/]+',
                 ],
-                'help' => 'Use lowercase letters, numbers, and hyphens only',
+                'help' => 'Utilisez uniquement des lettres minuscules, des chiffres, des tirets et des slashs',
             ])
             ->add('metaTitle', TextType::class, [
-                'label' => 'Meta Title',
+                'label' => 'Titre méta',
                 'constraints' => [
-                    new NotBlank(message: 'Please enter a meta title'),
-                    new Length(
-                        max: 70,
-                        maxMessage: 'Meta title cannot exceed {{ limit }} characters',
-                        min: 60,
-                        minMessage: 'Meta title should be at least {{ limit }} characters'
-                    ),
+                    new NotBlank(message: 'Veuillez entrer un titre méta'),
                 ],
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Page meta title for SEO',
-                    'maxlength' => 70,
+                    'placeholder' => 'Titre méta de la page pour le référencement',
                 ],
-                'help' => '60-70 characters recommended for best SEO results',
+                'help' => 'Enter your meta title',
             ])
             ->add('metaDescription', TextareaType::class, [
-                'label' => 'Meta Description',
+                'label' => 'Description méta',
                 'constraints' => [
-                    new NotBlank(message: 'Please enter a meta description'),
-                    new Length(
-                        max: 170,
-                        maxMessage: 'Meta description cannot exceed {{ limit }} characters',
-                        min: 160,
-                        minMessage: 'Meta description should be at least {{ limit }} characters'
-                    ),
+                    new NotBlank(message: 'Veuillez entrer une description méta'),
                 ],
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Page meta description for SEO',
-                    'maxlength' => 170,
+                    'placeholder' => 'Description méta de la page pour le référencement',
                     'rows' => 3,
                 ],
-                'help' => '160-170 characters recommended for best SEO results',
+                'help' => 'Enter your meta description',
             ])
             ->add('metaKeywords', TextType::class, [
-                'label' => 'Meta Keywords',
+                'label' => 'Mots-clés méta',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'keywords, separated, by, commas',
+                    'placeholder' => 'mots-clés, séparés, par, des, virgules',
                 ],
-                'help' => 'Comma-separated list of keywords for SEO',
+                'help' => 'Liste de mots-clés séparés par des virgules pour le référencement',
             ])
             ->add('googleAdsId', TextType::class, [
-                'label' => 'Google Ads ID',
+                'label' => 'ID Google Ads',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'AW-XXXXXXXXXX',
                 ],
-                'help' => 'Google Ads conversion tracking ID',
+                'help' => 'ID de suivi des conversions Google Ads',
             ])
             ->add('googleAnalyticsId', TextType::class, [
-                'label' => 'Google Analytics ID',
+                'label' => 'ID Google Analytics',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'G-XXXXXXXXXX',
                 ],
-                'help' => 'Google Analytics 4 measurement ID',
+                'help' => 'ID de mesure Google Analytics 4',
             ])
             ->add('googleTagManagerId', TextType::class, [
-                'label' => 'Google Tag Manager ID',
+                'label' => 'ID Google Tag Manager',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'GTM-XXXXXXX',
                 ],
-                'help' => 'Google Tag Manager container ID',
+                'help' => 'ID du conteneur Google Tag Manager',
             ])
             ->add('h1', TextType::class, [
-                'label' => 'H1 Heading',
+                'label' => 'En-tête H1',
                 'constraints' => [
-                    new NotBlank(message: 'Please enter an H1 heading'),
+                    new NotBlank(message: 'Veuillez entrer un titre H1'),
                     new Length(max: 255, maxMessage: 'H1 heading cannot exceed {{ limit }} characters'),
                 ],
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Main page heading',
+                    'placeholder' => 'Titre principal de la page',
                 ],
             ])
             ->add('isPublished', CheckboxType::class, [
-                'label' => 'Published',
+                'label' => 'Publié',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-check-input',
                 ],
-                'help' => 'Published pages will be visible to visitors',
+                'help' => 'Les pages publiées seront visibles aux visiteurs',
             ])
         ;
     }

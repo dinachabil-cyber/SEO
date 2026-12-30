@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Inscription{% endblock %}
 
 {% block body %}
 <div class="auth-container">
@@ -14,8 +14,8 @@
     <!-- Authentication Card -->
     <div class="auth-card fade-in-up">
         <div class="auth-header">
-            <h1 class="auth-title">Create your account</h1>
-            <p class="auth-subtitle">Start your journey</p>
+            <h1 class="auth-title">Créer votre compte</h1>
+            <p class="auth-subtitle">Commencez votre parcours</p>
         </div>
 
         {{ form_start(registrationForm, {'attr': {'class': 'auth-form', 'data-turbo': 'false'}}) }}
@@ -35,7 +35,7 @@
         <div class="form-group">
             <div class="input-wrapper">
                 <i class="bi bi-person input-icon"></i>
-                {{ form_widget(registrationForm.name, {'attr': {'class': 'form-control', 'placeholder': 'Username'}}) }}
+                {{ form_widget(registrationForm.name, {'attr': {'class': 'form-control', 'placeholder': 'Nom d.utilisateur'}}) }}
             </div>
             {{ form_errors(registrationForm.name) }}
         </div>
@@ -43,14 +43,14 @@
         <div class="form-group">
             <div class="input-wrapper password-input-group">
                 <i class="bi bi-lock input-icon"></i>
-                {{ form_widget(registrationForm.password.first, {'attr': {'class': 'form-control', 'placeholder': 'Password', 'autocomplete': 'new-password', 'id': 'inputPassword'}}) }}
-                <button type="button" id="togglePassword" class="password-toggle">
+                {{ form_widget(registrationForm.password.first, {'attr': {'class': 'form-control', 'placeholder': 'Mot de passe', 'autocomplete': 'new-password', 'id': 'inputPassword'}}) }}
+                <button type="button" id="toggleMot de passe" class="password-toggle">
                     <i class="bi bi-eye"></i>
                 </button>
             </div>
             {{ form_errors(registrationForm.password.first) }}
             
-            <!-- Password Strength Indicator -->
+            <!-- Mot de passe Strength Indicator -->
             <div class="password-strength">
                 <div class="strength-bar">
                     <div id="strengthFill" class="strength-fill"></div>
@@ -62,8 +62,8 @@
         <div class="form-group">
             <div class="input-wrapper password-input-group">
                 <i class="bi bi-lock input-icon"></i>
-                {{ form_widget(registrationForm.password.second, {'attr': {'class': 'form-control', 'placeholder': 'Confirm Password', 'autocomplete': 'new-password', 'id': 'inputConfirmPassword'}}) }}
-                <button type="button" id="toggleConfirmPassword" class="password-toggle">
+                {{ form_widget(registrationForm.password.second, {'attr': {'class': 'form-control', 'placeholder': 'Confirmer le mot de passe', 'autocomplete': 'new-password', 'id': 'inputConfirmPassword'}}) }}
+                <button type="button" id="toggleConfirmMot de passe" class="password-toggle">
                     <i class="bi bi-eye"></i>
                 </button>
             </div>
@@ -71,13 +71,13 @@
         </div>
 
         <button type="submit" class="btn btn-primary btn-block">
-            <span class="btn-text">Sign Up</span>
+            <span class="btn-text">S.inscrire</span>
             <i class="bi bi-person-plus"></i>
         </button>
         {{ form_end(registrationForm) }}
 
         <div class="auth-footer">
-            <p class="auth-link-text">Already have an account? <a href="{{ path('app_login') }}" class="auth-link">Sign in</a></p>
+            <p class="auth-link-text">Déjà un compte? <a href="{{ path('app_login') }}" class="auth-link">Se connecter</a></p>
         </div>
     </div>
 </div>
@@ -267,7 +267,7 @@
         color: #9ca3af;
     }
 
-    /* Password Toggle */
+    /* Mot de passe Toggle */
     .password-input-group {
         position: relative;
     }
@@ -292,7 +292,7 @@
         background-color: #f3f4f6;
     }
 
-    /* Password Strength Indicator */
+    /* Mot de passe Strength Indicator */
     .password-strength {
         margin-top: 12px;
         display: flex;
@@ -506,21 +506,21 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const togglePasswordBtn = document.getElementById('togglePassword');
+    const toggleMot de passeBtn = document.getElementById('toggleMot de passe');
     const passwordInput = document.getElementById('inputPassword');
-    const toggleConfirmPasswordBtn = document.getElementById('toggleConfirmPassword');
+    const toggleConfirmMot de passeBtn = document.getElementById('toggleConfirmMot de passe');
     const confirmPasswordInput = document.getElementById('inputConfirmPassword');
     const strengthFill = document.getElementById('strengthFill');
     const strengthText = document.getElementById('strengthText');
 
     // Toggle password visibility
-    if (togglePasswordBtn && passwordInput) {
-        togglePasswordBtn.addEventListener('click', function() {
-            const isPasswordVisible = passwordInput.type === 'text';
-            passwordInput.type = isPasswordVisible ? 'password' : 'text';
+    if (toggleMot de passeBtn && passwordInput) {
+        toggleMot de passeBtn.addEventListener('click', function() {
+            const isMot de passeVisible = passwordInput.type === 'text';
+            passwordInput.type = isMot de passeVisible ? 'password' : 'text';
             
             const icon = this.querySelector('i');
-            if (isPasswordVisible) {
+            if (isMot de passeVisible) {
                 icon.classList.remove('bi-eye-slash');
                 icon.classList.add('bi-eye');
             } else {
@@ -530,13 +530,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    if (toggleConfirmPasswordBtn && confirmPasswordInput) {
-        toggleConfirmPasswordBtn.addEventListener('click', function() {
-            const isPasswordVisible = confirmPasswordInput.type === 'text';
-            confirmPasswordInput.type = isPasswordVisible ? 'password' : 'text';
+    if (toggleConfirmMot de passeBtn && confirmMot de passeInput) {
+        toggleConfirmMot de passeBtn.addEventListener('click', function() {
+            const isMot de passeVisible = confirmMot de passeInput.type === 'text';
+            confirmMot de passeInput.type = isMot de passeVisible ? 'password' : 'text';
             
             const icon = this.querySelector('i');
-            if (isPasswordVisible) {
+            if (isMot de passeVisible) {
                 icon.classList.remove('bi-eye-slash');
                 icon.classList.add('bi-eye');
             } else {
@@ -546,11 +546,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Password strength check
+    // Mot de passe strength check
     if (passwordInput && strengthFill && strengthText) {
         passwordInput.addEventListener('input', function() {
             const password = this.value;
-            const strength = calculatePasswordStrength(password);
+            const strength = calculateMot de passeStrength(password);
             
             // Update strength bar
             strengthFill.className = 'strength-fill';
@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Calculate password strength
-    function calculatePasswordStrength(password) {
+    function calculateMot de passeStrength(password) {
         let strength = 0;
         
         if (password.length >= 8) strength++;

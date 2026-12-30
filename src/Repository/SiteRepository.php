@@ -17,7 +17,7 @@ class SiteRepository extends ServiceEntityRepository
         parent::__construct($registry, Site::class);
     }
 
-    public function findFiltered(array $filters = []): array
+    public function findFiltered(array $filters = [], int $page = 1, int $limit = 10): \Doctrine\ORM\Tools\Pagination\Paginator
     {
         $qb = $this->createQueryBuilder('s')
             ->leftJoin('s.owner', 'u')
@@ -53,7 +53,10 @@ class SiteRepository extends ServiceEntityRepository
                 ->setParameter('domain', '%' . $filters['domain'] . '%');
         }
 
-        return $qb->getQuery()->getResult();
+        $query = $qb->getQuery();
+        $query->setFirstResult(($page - 1) * $limit);
+        $query->setMaxResults($limit);
+        return new \Doctrine\ORM\Tools\Pagination\Paginator($query, true);
     }
 
     public function findAllWithOwner(): array
